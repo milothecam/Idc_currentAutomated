@@ -1,4 +1,4 @@
 # Idc_currentAutomated
 R vs I measurements using a current source
 
-![title](Images/TKIP wVNAwAuxPorts_Idc.pdf)
+![title](Images/TKIPwVNAwAuxPorts_Idc.png)
