@@ -2,11 +2,14 @@
 These scripts are used to perform R vs I_DC measurements using a current source. As opposed to a voltage source, the current source will be able to deal with the impedance of the TKIP devices properly as they change their resistance as a function of temperature and current.
 
 Ic_currentSoruce_multimeter_rev3.py performs the measurements. See the diagram below. The script turns on the current source (Ib) and measures voltage across different points of the setup (Va, Vb). The script needs input values for the resistors associated with the measurement setup (R_sense_ohm, R_wiring_ohm).
-
 ![title](Images/diagram.png)
+Other inputs to the script are the `COMPLIANCE_V` value, which is the voltage protection value for the current source's channel while delivering current. It's by default 30 [V]. It could, however, be a good idea to change it if a different architecture of TKIP is studied: inverted microstrip devices will show less resistance while the device is in normal state (not superconducting), so limiting this voltage can help controlling the measurements between usfeul margins.
+The script also needs a list input for the current values to be supplied to the circuit.
 
-
+# Inputs
 ```
+I_list = np.linspace(0.05e-3, 2e-3, 196).tolist()
+
 R_sense_ohm  = 998 # 1000
 R_wiring_ohm = 292.5 # 49.8
 COMPLIANCE_V = 30.0
@@ -14,13 +17,28 @@ PAUSE_TIME   = 3 # 3
 TIMEOUT      = 60000
 ```
 
-lala
-
+# Toggles/Enables
+The script can enable or prevent the instruments to perform actions. Measurements can be repeated (`ENABLE_RETRY = 0 or 1`) in case of a misleading measurement output (NaN/overflow from the multimeter). These "retry" events can be repeated a `REPEAT_PER_STEP` amount of times. Repetitions of these measurements are by default disables - it was seen that the script started performing better since this flag was added but disabled. To be investigated further (also important to point out that this flag was added to the script while measuring the Delft 1b device at 4K, which we now know that it does not show resistive steps at 4 K).
+There's also an enable flag for the script to stop or not on `COMPLIANCE` events. By default, the script does not stop in first events and actually admits several compliance events before stopping. This has been seen as the optimal formula for the script to operate, since it can happen that compliance events are pseudo-randomly (or erratically) triggered before the devices are in complete open-circuit behavior. 
+VNA VNA VNA
+FILE PREFIX FILE PREFIX
 ```
-I_list = np.linspace(0.05e-3, 2e-3, 196).tolist()
-
 FILE_PREFIX  = "NIST1_10K_noVNA_posPart_10uA"
+
+# ── Retry toggle ─────────────────────────────────────────────────────────────
+ENABLE_RETRY = 0    # 1 = retry on NaN/overflow (original behavior) | 0 = no retry
+
+# ── Repeat each current setpoint N times ─────────────────────────────────────
+REPEAT_PER_STEP = 1  # integer >= 1; each I in I_list is measured this many times
+
+# ── Compliance behavior ───────────────────────────────────────────────────────
+STOP_ON_COMPLIANCE = 0   # 1 = stop at first compliance (original) | 0 = keep going
+MAX_COMPLIANCE_HITS = 5  # only used when STOP_ON_COMPLIANCE = 0;
+                         # sweep stops after this many compliance events
+
+# ── VNA toggle ────────────────────────────────────────────────────────────────
+SAVE_VNA = 0
 ```
 
-
+EXAMPLE EXAMPLE
 ![title](Images/TKIPwVNAwAuxPorts_Idc.png)
