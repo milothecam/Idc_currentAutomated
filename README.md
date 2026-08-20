@@ -21,9 +21,11 @@ TIMEOUT      = 60000
 
 # Toggles/Enables
 The script can enable or prevent the instruments to perform actions. Measurements can be repeated (`ENABLE_RETRY = 0 or 1`) in case of a misleading measurement output (NaN/overflow from the multimeter). These "retry" events can be repeated a `REPEAT_PER_STEP` amount of times. Repetitions of these measurements are by default disables - it was seen that the script started performing better since this flag was added but disabled. To be investigated further (also important to point out that this flag was added to the script while measuring the Delft 1b device at 4K, which we now know that it does not show resistive steps at 4 K).
+
 There's also an enable flag for the script to stop or not on `COMPLIANCE` events. By default, the script does not stop in first events and actually admits several compliance events before stopping. This has been seen as the optimal formula for the script to operate, since it can happen that compliance events are pseudo-randomly (or erratically) triggered before the devices are in complete open-circuit behavior. 
-VNA VNA VNA
-FILE PREFIX FILE PREFIX
+
+VNA measurements can be performed at each current iteration/step or not. If saved, VNA files will use the `FILE_PREFIX` plus the current that was used in their names. The prefix is also used for the `csv` file that contains the measurements' data.
+
 ```
 FILE_PREFIX  = "NIST1_10K_noVNA_posPart_10uA"
 
@@ -42,5 +44,7 @@ MAX_COMPLIANCE_HITS = 5  # only used when STOP_ON_COMPLIANCE = 0;
 SAVE_VNA = 0
 ```
 
-EXAMPLE EXAMPLE
+# Lab implementation
+Consider the following diagram. This is a lab case in which this script was used. Very important to point out: in the diagram, the current source is connected through dashed lines to two different paths. These connections were not done simultaneously: the current source was connected either to the RF path through the bias tees, or (XOR) to the DC ports of the cryostat, to feed current to another device via DC lines.
+
 ![title](Images/TKIPwVNAwAuxPorts_Idc.png)
