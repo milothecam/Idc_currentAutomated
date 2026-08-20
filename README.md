@@ -45,6 +45,7 @@ SAVE_VNA = 0
 ```
 
 # Lab implementation
-Consider the following diagram. This is a lab case in which this script was used. Very important to point out: in the diagram, the current source is connected through dashed lines to two different paths. These connections were not done simultaneously: the current source was connected either to the RF path through the bias tees, or (XOR) to the DC ports of the cryostat, to feed current to another device via DC lines.
+Consider the following diagram. This is a lab case in which this script was used. There were two devices in the cryostat being able to be studied with the current source - a device from NIST (#1) and a microstrip TKIP (E). The device from NIST was connected to the RF path of the setup, or the one that connects to the VNA. The microstrip device was connected to the auxiliary DC ports of the cryostat: the flange that leads DC connectors from the MXC to the 300 K stage.
+Very important to point out: in the diagram, the current source is connected through dashed lines to two different paths. These connections were not done simultaneously: the current source was connected either to the RF path through the bias tees, or (XOR) to the DC ports of the cryostat, to feed current to another device via DC lines. It's also important to point out that the bias tee used to feed current through the RF path of the setup has to be placed along the Pump line (as opposed to the In line) due to the coupler at the MXC of the cryostat (the coupled port will not be DC continuous).
 
-![title](Images/TKIPwVNAwAuxPorts_Idc.png)
+![title](Images/TKIPwVNAwAuxPorts_Idc2.png)
