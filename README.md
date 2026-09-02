@@ -49,3 +49,7 @@ Consider the following diagram. This is a lab case in which this script was used
 Very important to point out: in the diagram, the current source is connected through dashed lines to two different paths. These connections were not done simultaneously: the current source was connected either to the RF path through the bias tees, or (XOR) to the DC ports of the cryostat, to feed current to another device via DC lines. It's also important to point out that the bias tee used to feed current through the RF path of the setup has to be placed along the Pump line (as opposed to the In line) due to the coupler at the MXC of the cryostat (the coupled port will not be DC continuous).
 
 ![title](Images/TKIPwVNAwAuxPorts_Idc2.png)
+
+
+## About ic_temperature_crosscal.ipynb
+The Jupyter Notebook `ic_temperature_crosscal.ipynb` was added to this repository. This script was used for estimating the difference in temperature between two cryostats by means of R vs I_DC measurements performed at both cryostats against the same TKIP sample.
